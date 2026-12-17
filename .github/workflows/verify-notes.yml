@@ -30,10 +30,7 @@ jobs:
           # A new-branch push sends before=0000…; git show fails and the script
           # skips append-only (seal-vs-disk still runs).
           AGENT_NOTE_ARCHIVE_BASE_REF: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: |
-          npx tsx skills/write-notes-like-deepseek/scripts/verify-agent-note-tree.ts
-          npx tsx skills/write-notes-like-deepseek/scripts/verify-agent-note-format.ts
-          npx tsx skills/write-notes-like-deepseek/scripts/verify-archived-agent-notes.ts
+        run: node skills/write-notes-like-deepseek/scripts/notes.mjs verify
 
   install:
     runs-on: ubuntu-latest

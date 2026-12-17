@@ -119,7 +119,7 @@ if (existsSync(localManifest)) {
 }
 
 try {
-  execSync('npx tsx skills/write-notes-like-deepseek/scripts/verify-archived-agent-notes.ts --write', { stdio: 'ignore' });
+  execSync('node skills/write-notes-like-deepseek/scripts/notes.mjs verify --write', { stdio: 'ignore' });
 } catch {}
 
 console.log(`✅ 成功将 ${copied} 篇中文 Note 标准化写入到: ${targetNotesDir}`);
