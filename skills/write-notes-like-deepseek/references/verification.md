@@ -4,7 +4,7 @@
 
 ## 检查脚本（统一入口 `scripts/notes.mjs`，零新增依赖，Node.js ≥22.18 直接运行）
 
-在宿主项目根目录执行：`node "$SKILL_DIR/scripts/notes.mjs" verify`（一次跑完下面 1–3 条门禁）。子命令：`verify`、`archive`、`anchors`、`board`；`$SKILL_DIR` 是当前加载的 SKILL.md 所在目录。
+在宿主项目根目录执行：`node "$SKILL_DIR/scripts/notes.mjs" verify`（一次跑完下面 1–3 条门禁）。子命令：`verify`、`archive`、`anchors`、`board`；`$SKILL_DIR` 是当前加载的 SKILL.md 所在目录，先按 SKILL.md §6 设置（POSIX `export SKILL_DIR="..."`，PowerShell `$SKILL_DIR = "..."`）。
 
 1. **`verify-agent-note-tree`**（`scripts/agent-note-tree.ts` + `scripts/verify-agent-note-tree.ts`）
    - 校验 lifecycle 封闭集 `proposed/implemented/rejected` + `archived`、class 封闭集 6 个、路径深度 `{lifecycle}/{class}/file.md`、文件名 `yyyy-mm-dd-topic.md`、禁止 `INDEX.md`、活跃笔记内部相对 Markdown 链接有效性。

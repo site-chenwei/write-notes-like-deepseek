@@ -25,6 +25,13 @@ function runNode(cwd, args, success = true) {
   return result.stdout;
 }
 
+function runNodeStatus(cwd, args, status) {
+  const result = spawnSync(process.execPath, args, { cwd, env, encoding: 'utf8' });
+  if (result.error) throw result.error;
+  assert.equal(result.status, status, `node ${args.join(' ')}\n${result.stdout}\n${result.stderr}`);
+  return result;
+}
+
 try {
   for (const mode of ['symlink', 'copy']) {
     const host = join(scratch, mode);
@@ -50,16 +57,32 @@ try {
     writeFileSync(note, '# Agent Note: Install check\n\nStatus: implemented\n\n## Problem\nValidate installed paths.\n\n## Decision\nRun from the host project.\n\n## Alternatives considered\nRunning from the skill directory targets the wrong notes.\n\n## Consequences\nHost notes are checked.\n');
     const notes = join(canonical, 'scripts', 'notes.mjs');
     runNode(host, [notes, 'verify']);
+    for (const command of ['verify-tree', 'verify-format', 'verify-archived', 'verify-notes',
+      'verify-agent-note-tree', 'verify-agent-note-format', 'verify-archived-agent-notes']) {
+      runNode(host, [notes, command]);
+    }
+    runNode(host, [notes, 'anchors']);
+    runNode(host, [notes, 'check-anchors']);
+    assert.match(runNode(host, [notes, '--help']), /Usage:/);
+    assert.match(runNode(host, [notes, 'help']), /Usage:/);
+    assert.match(runNodeStatus(host, [notes], 1).stdout, /Usage:/);
+    assert.match(runNodeStatus(host, [notes, 'unknown-command'], 2).stderr, /unknown command "unknown-command"/);
+    const gate = runNodeStatus(host, ['--import',
+      'data:text/javascript,Object.defineProperty(process.features,"typescript",{value:false})',
+      notes, 'verify'], 1);
+    assert.match(gate.stderr, /Node\.js >=22\.18 is required/);
     // A broken host note must fail even though the installed skill has no notes.
     writeFileSync(note, readFileSync(note, 'utf8').replace('Status: implemented', 'Status: proposed'));
     runNode(host, [join(claude, 'scripts', 'notes.mjs'), 'verify'], false);
+    runNode(host, [notes, 'verify-format'], false);
     writeFileSync(note, readFileSync(note, 'utf8').replace('Status: proposed', 'Status: implemented'));
-    runNode(host, [notes, 'board', '--init', 'board.html', 'Install check']);
+    runNode(host, [notes, 'build-board', '--init', 'board.html', 'Install check']);
     assert.match(readFileSync(join(host, 'board.html'), 'utf8'), /Install check/);
     runNode(host, [notes, 'board', '--bundle', '.agents/notes', 'demo.html', 'Install check']);
     assert.match(readFileSync(join(host, 'demo.html'), 'utf8'), /Host notes are checked/);
-    runNode(host, [notes, 'archive', note]);
+    runNode(host, [notes, 'archive-agent-note', note]);
     runNode(host, [notes, 'verify']);
+    runNode(host, [notes, 'verify-archived']);
     assert.ok(existsSync(join(host, '.agents/notes/archived/process/2026-10-07-install-check.md')));
     console.log(`ok: ${mode} installation, Codex/Claude paths, host validation, boards, archive`);
   }

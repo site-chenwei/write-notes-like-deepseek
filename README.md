@@ -196,7 +196,7 @@ Status: implemented
 
 ## 本地校验：零依赖，一条 `node` 命令
 
-> 校验脚本只需 Node.js ≥22.18（内置 TypeScript 类型剥离），不用安装 `tsx`。以下命令在宿主项目根目录执行；`SKILL_DIR` 是当前加载的 `SKILL.md` 所在目录（不要假定 `.agents/skills/...`）。不要切换到 Skill 目录运行，默认检查的是当前目录下的 `.agents/notes/`。
+> 校验脚本只需 Node.js ≥22.18（内置 TypeScript 类型剥离），不用安装 `tsx`。以下命令在宿主项目根目录执行；`SKILL_DIR` 是当前加载的 `SKILL.md` 所在目录（不要假定 `.agents/skills/...`）。先设置：`export SKILL_DIR="/实际路径/skills/write-notes-like-deepseek"`（PowerShell：`$SKILL_DIR = "C:\实际路径\write-notes-like-deepseek"`）。不要切换到 Skill 目录运行，默认检查的是当前目录下的 `.agents/notes/`。
 
 ```bash
 # 一次跑完三条门禁：目录/链接、格式、归档封印；任一条失败即非零退出

@@ -106,4 +106,4 @@ CLI 依次完成：
 - **免除日常扫描**：`verify-agent-note-tree` 和 `verify-agent-note-format` 默认跳过 `archived/` 目录，归档文件的出站链接失效不会阻塞日常构建。
 - **不可作为当前行为依据**：代码冲突或架构评审时，以 `implemented/` 为准，`archived/` 仅作为历史考据参考；取代关系以新笔记互链和入站改写为准。
 
-上述命令从宿主项目根目录执行；若 Skill 安装在其他位置，请替换 `.agents/skills/write-notes-like-deepseek` 为实际路径。
+上述命令从宿主项目根目录执行；先按 SKILL.md §6 把 `SKILL_DIR` 设为当前加载的 SKILL.md 所在目录（POSIX `export SKILL_DIR="..."`，PowerShell `$SKILL_DIR = "..."`）。
